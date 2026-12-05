@@ -1,5 +1,13 @@
 # llm-wiki Development Guide
 
+## This Fork
+
+This repository is `softalks/llm-wiki`, a fork of
+[nvk/llm-wiki](https://github.com/nvk/llm-wiki) (the original). Open pull
+requests against `softalks/llm-wiki`, not against `nvk/llm-wiki`. The push
+examples below name the upstream URL; in this fork, push to
+`https://github.com/softalks/llm-wiki.git` instead.
+
 ## Testing
 
 Run tests before declaring any change to plugin code done.
