@@ -2,6 +2,12 @@
 
 Standard process for testing and shipping a new version of the llm-wiki plugin.
 
+**This fork.** This checklist applies to `softalks/llm-wiki`, a fork of
+`nvk/llm-wiki` (the original). Never push to `nvk/llm-wiki`, never push to
+`master`, and never create releases or tags in `nvk/llm-wiki`. Changes reach
+`master` only through a pull request that a person merges; see "GitHub And
+Publishing (this fork)" in `CLAUDE.md`.
+
 ## User Authorization Gate
 
 - Never bump the distribution version, create or push a version tag, publish or
@@ -25,8 +31,8 @@ Standard process for testing and shipping a new version of the llm-wiki plugin.
    - SSH host-key prompts and `known_hosts` writes are fragile under nono.
    - If the local repo or Claude marketplace checkout uses SSH, switch it:
      ```bash
-     git remote set-url origin https://github.com/nvk/llm-wiki.git
-     git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/nvk/llm-wiki.git
+     git remote set-url origin https://github.com/softalks/llm-wiki.git
+     git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/softalks/llm-wiki.git
      ```
 
 1. **Bump `plugin.json`** — both files must match:
@@ -87,17 +93,19 @@ Standard process for testing and shipping a new version of the llm-wiki plugin.
    git commit -m "Bump to v0.0.XX"
    ```
 
-8. **Push to master**:
+8. **Push the branch and open a pull request** (never push to `master`):
    ```bash
-   git -c credential.helper='!gh auth git-credential' push https://github.com/nvk/llm-wiki.git <branch>:master
+   git -c credential.helper='!gh auth git-credential' push https://github.com/softalks/llm-wiki.git <branch>
    ```
+   - Open the pull request against `softalks/llm-wiki:master`; in Claude Code on
+     the web, with `gh api` (see `CLAUDE.md`). A person merges it.
    - If in a worktree: replace `<branch>` with `worktree-<name>`
    - Do not use SSH remotes from agent sessions; use `gh auth` + HTTPS.
 
-9. **Create GitHub release**:
+9. **Create GitHub release** (only after the pull request is merged):
    ```bash
    GH_TOKEN="" gh release create v0.0.XX \
-     --repo nvk/llm-wiki \
+     --repo softalks/llm-wiki \
      --title "v0.0.XX — <Short Feature Name>" \
      --notes "$(cat <<'EOF'
    ## What's New
@@ -114,7 +122,7 @@ Standard process for testing and shipping a new version of the llm-wiki plugin.
 
 10. **Update plugin cache** (so local Claude Code picks up new version):
    ```bash
-   git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/nvk/llm-wiki.git
+   git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/softalks/llm-wiki.git
    claude plugin update wiki@llm-wiki
    ```
    - If the update path is stale during development, copy to cache:
@@ -138,6 +146,9 @@ Standard process for testing and shipping a new version of the llm-wiki plugin.
 - Commit separately: `"Update README with vX.Y.Z changelog"`
 
 ## Post-ship: Website
+
+`llm-wiki-web` is the original project's website; this fork has none. Skip this
+section unless the person asks for a website.
 
 - Update `llm-wiki-web/index.html`:
   - Release card fallback version + description (the live API fetch also picks it up, but the fallback should match)
