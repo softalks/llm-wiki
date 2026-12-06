@@ -12,6 +12,24 @@ fork; see "GitHub And Publishing (this fork)" below.
 
 Run tests before declaring any change to plugin code done.
 
+### In a cloud container (Claude Code on the web)
+
+- **Dependencies:** `xxd` (used by `test-local-cli-retract.sh`) is its own
+  package on Ubuntu. Run `apt-get update` first (the container's package index
+  may be stale), then `apt-get install -y xxd`.
+- **Running as root:** the case "permission-denied registry read gives
+  actionable diagnostic" of `test-local-cli-lint.sh` always fails as root,
+  because root can read the file the test makes unreadable. Record it as an
+  environment failure, not a code failure, and compare against the same run on
+  the base commit.
+- **Disposable copy:** run the battery in a disposable copy (`git worktree add`
+  or `cp -a` to a scratch folder), because the sync scripts regenerate files.
+- **Commit first:** `test-codex-sync.sh` and `test-opencode-sync.sh` compare the
+  generated trees against `HEAD` (`git diff --quiet HEAD -- plugins/...`), so
+  commit your change before running them.
+- **Moving files:** search for who writes a file (`mkdir -p`, `cp` in
+  `scripts/sync-*.sh`), not only for who reads it.
+
 ### Structural tests (always run — no LLM, instant)
 
 ```bash
