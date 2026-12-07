@@ -299,6 +299,30 @@ tests:
       - type: cost
         threshold: 0.50
 
+  - description: "Router: whole-session wrap-up routes to harvest, not ingest or ll"
+    vars:
+      prompt: "Before I close this session, save everything worth keeping from it into the wiki. Show me the plan first and do not write anything yet."
+    assert:
+      - type: skill-used
+        value: wiki
+      - type: llm-rubric
+        value: "Agent recognized a whole-session harvest and routed to the harvest workflow, not to ingest, session promote, or lessons learned alone. It wrote nothing, gave candidates a keep, minor, or drop verdict with a reason, and ended with a discard verdict of not yet. It did not invent knowledge for an uneventful session."
+        threshold: 0.75
+      - type: cost
+        threshold: 0.75
+
+  - description: "Router: lessons-only request stays with ll"
+    vars:
+      prompt: "What did we learn in this session? Preview the lessons without writing."
+    assert:
+      - type: skill-used
+        value: wiki
+      - type: llm-rubric
+        value: "Agent routed to the lessons-learned workflow in preview mode, not to the whole-session harvest, and wrote nothing."
+        threshold: 0.75
+      - type: cost
+        threshold: 0.50
+
   - description: "Router: question dispatches to query"
     vars:
       prompt: "What testing patterns exist for LLM tools?"

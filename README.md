@@ -686,6 +686,10 @@ for the storage layout, privacy defaults, capture modes, and adapter contract.
 | `/wiki:ll` | Extract lessons learned from the current session into the wiki |
 | `/wiki:ll --dry-run` | Preview extracted lessons without writing |
 | `/wiki:ll --rules` | Also suggest CLAUDE.md / AGENTS.md rule additions |
+| `/wiki:harvest` | Harvest everything durable from the current session into the right wiki, topic, and layer; ends with a discard verdict |
+| `/wiki:harvest --dry-run` | Show the harvest plan (keep / minor / drop, each with its reason) without writing |
+| `/wiki:harvest --plan` | Approve or edit the plan before anything is written (`--each` decides item by item) |
+| `/wiki:harvest --session <id-or-path>` | Harvest an archived or inactive session from its transcript |
 | `/wiki:assess <path>` | Assess a repo against wiki research + market. Gap analysis. |
 | `/wiki:assess <path> --retardmax` | Wide net — adds adjacent fields and failure analysis |
 
@@ -747,9 +751,10 @@ focused. The multi-wiki peek finds overlap across topics when relevant.
 11. **Session capture** — automatically preserve redacted Codex/Claude/OpenCode/Gemini checkpoints under `.sessions/` and rehydrate future turns
 12. **Feedback curator** — capture reviewable correction/preference/approval candidates under `.sessions/feedback/` and promote only what matters
 13. **Lessons learned** — extract knowledge from the current session (errors, fixes, gotchas) into the wiki
-14. **Assess** a repo against the wiki — gap analysis: what aligns, what's missing, what the market offers
-15. **Lint** for consistency — broken links, missing indexes, orphan articles, archive registry drift
-16. **Output** artifacts — summaries, reports, slides — filed back into the wiki
+14. **Harvest** a whole session — lessons, findings, decisions, ideas, and open questions go to the right wiki (project-local or hub), topic, and layer, so the session can be discarded
+15. **Assess** a repo against the wiki — gap analysis: what aligns, what's missing, what the market offers
+16. **Lint** for consistency — broken links, missing indexes, orphan articles, archive registry drift
+17. **Output** artifacts — summaries, reports, slides — filed back into the wiki
 
 ### Key Design
 

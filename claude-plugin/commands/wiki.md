@@ -137,6 +137,7 @@ The user typed something that isn't a known keyword. Detect their intent and rou
 | 0e | **Idea (develop)** | "research this idea", "develop this idea", "does this idea hold water", "validate this idea", "find competitors" or "weakest assumptions" while referring to an Idea | `Skill: wiki:idea` with `develop` |
 | 0f | **Idea (catalog/show)** | "my ideas", "list ideas", "show ideas", "what ideas do I have", "which ideas", "show the <name> idea", "closest to becoming projects" | `Skill: wiki:idea` with `list` or `show` |
 | 0g | **Idea (capture)** | "I have an idea", "idea for", "save this idea", "save this thought", "park this thought", "could we build/create/publish/test" where the user wants durable proposal capture | `Skill: wiki:idea` with `new` |
+| 0h | **Harvest** | "harvest", "harvest this session", "save everything worth keeping from this session", "wrap up this session into the wiki", "before I close/clear/discard this session", "can I discard this session", "what would be lost if I close this", "harvest session <id>" | `Skill: wiki:harvest` with the focus hint and flags |
 | 1 | **Inventory** | "inventory", "ingest queue", "source queue", "candidate list", "watch list", "backlog", "track this", "keep inventory", "what should become inventory", "migrate output to inventory" | `Skill: wiki:inventory` |
 | 2 | **Dataset** | "dataset", "large data", "too big for the wiki", "index this data", "data registry", "dataset manifest", "corpus manifest", "external data", "query this dataset", "profile dataset" | `Skill: wiki:dataset` |
 | 3 | **Ingest** | Contains a URL (`http://`, `https://`), a file path (`/`, `~/`), or words: "add", "save", "ingest", "read this", "grab this" | `Skill: wiki:ingest` with the URL/path/text |
@@ -182,6 +183,10 @@ The user typed something that isn't a known keyword. Detect their intent and rou
 
 **Key rules:**
 - Never guess when ambiguous. A quick menu is faster than undoing the wrong action.
+- Whole-session signals ("this session", "everything from this conversation",
+  "before I close or discard it") route to harvest, ahead of the generic "save"
+  and "add" of ingest, of session promotion, and of lessons learned. A request
+  for lessons only ("what did we learn", "ll") stays with `ll`.
 - Inventory and dataset signals outrank generic question or URL patterns. For
   example, "what should become inventory?" routes to inventory, and "track this
   URL as a candidate" routes to inventory rather than immediate ingest.

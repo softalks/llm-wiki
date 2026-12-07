@@ -6,7 +6,8 @@ description: >
   Idea/Project portfolios, manage archives/sessions/feedback, and generate
   outputs. Activates for /wiki commands; wiki or knowledge-base work; ingest,
   collect, catalog, compile, query, audit, librarian, inventory, idea,
-  portfolio, business ideas, projects, datasets, archives, sessions, feedback,
+  portfolio, business ideas, projects, datasets, archives, sessions, session
+  harvest, feedback,
   checkpoints,
   private adapters, adapter routing, explicit wiki skill-factory requests,
   personal specialist skills, expert review,
@@ -305,6 +306,10 @@ Flow: Gather relevant articles → generate artifact (summary/report/slides/etc)
 
 ### Lessons Learned (ll)
 Flow: Scan session for error→fix patterns, corrections, discoveries → extract structured lessons → write to `raw/notes/` with `type: lessons-learned` → optionally update relevant articles → optionally suggest CLAUDE.md rules.
+
+### Harvest
+See [references/harvest.md](references/harvest.md).
+Flow: Read the whole session (current, or an archived/inactive one by transcript or id) → give every candidate a `keep`/`minor`/`drop` verdict with its reason → route what is kept by scope (project `.wiki/` vs hub topic) and kind (lessons, findings, Ideas, inventory, Project state, proposals) → write through the existing formats at the control level asked for (default, `--plan`, `--each`, `--dry-run`) → verify, log, and end with a discard verdict.
 
 ## Links: File Paths and URLs
 

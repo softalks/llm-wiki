@@ -254,7 +254,7 @@ description: >
   personal specialist, specialist skill, specialist reviewer, expert lens,
   adapter route, adapter doctor, adapter run, read, review, or edit a hosted external resource such as a document,
   session capture, capture context, rehydrate,
-  resume from session, implementation plan, or uses
+  resume from session, harvest this session, implementation plan, or uses
   /wiki-style shorthand in a repo with .wiki/, ~/wiki/, or a configured hub path.
 ---
 """
@@ -348,6 +348,7 @@ reference material you need for that workflow:
 - hub lookup and path handling → `references/hub-resolution.md`
 - session capture, automated hooks, rehydration, promotion → `references/sessions.md`
 - feedback curation, corrections, approvals, candidate promotion → `references/feedback.md`
+- session harvest: worth triage, local-vs-hub routing, discard verdict → `references/harvest.md`
 
 Private adapters are explicitly trusted local executables. Resolve the bundled
 `bin/llm-wiki` from the installed plugin root containing this skill; in a source

@@ -82,7 +82,7 @@ description: >
   personal specialist, specialist skill, specialist reviewer, expert lens,
   adapter route, adapter doctor, adapter run, read, review, or edit a hosted external resource such as a document,
   session capture, capture context, rehydrate,
-  resume from session, lessons learned, implementation plan, or uses
+  resume from session, lessons learned, harvest this session, implementation plan, or uses
   wiki-related shorthand in a repo with .wiki/, ~/wiki/, or a
   configured hub path.
 ---
