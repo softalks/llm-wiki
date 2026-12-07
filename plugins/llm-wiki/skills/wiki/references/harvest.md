@@ -173,7 +173,11 @@ by item: keep, drop, reroute, reword), or `--dry-run` (advice only; nothing is
 written until they say so).
 
 - A destination wiki's own rules can require review before writing. That floor
-  applies to that wiki at every level, and no flag lowers it.
+  applies to that wiki at every level, and no flag lowers it. A rule written
+  for a workflow that harvest stands in for (`ll`, ingest, compile, Idea
+  capture, inventory) binds that part of the harvest: "lessons only after a
+  reviewed dry-run" means that wiki's plan is shown and approved before any
+  of it is written, on a branch or anywhere else.
 - **Held items** are never written on the agent's judgment alone: unclear scope
   or topic, a needed new topic, possibly sensitive content, `unplaced` items.
   Write the rest, then ask about them once, with a recommendation each.

@@ -22,8 +22,8 @@
       "max": 650
     },
     "claude_lazy_commands_bytes": {
-      "baseline": 281312,
-      "max": 290500
+      "baseline": 281402,
+      "max": 291000
     },
     "claude_query_command_bytes": {
       "baseline": 3418,
@@ -42,8 +42,8 @@
       "max": 500
     },
     "codex_lazy_references_bytes": {
-      "baseline": 274735,
-      "max": 284000
+      "baseline": 275025,
+      "max": 284500
     },
     "query_lite_reference_bytes": {
       "baseline": 2630,

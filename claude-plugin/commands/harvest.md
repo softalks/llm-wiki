@@ -165,7 +165,9 @@ Then apply the control level:
 - Default: show the plan compactly and continue.
 
 Whatever the level, a wiki whose rules require review gets its part of the
-plan approved first; if nobody can answer, hold that part and write the rest.
+plan approved first, including rules written for `ll`, ingest, or another
+workflow this harvest stands in for; if nobody can answer, hold that part and
+write the rest.
 
 ## Phase 5: Write
 
