@@ -9,8 +9,6 @@
 
 [llm-wiki.net](https://llm-wiki.net/) · [@LLMWIKI on X](https://x.com/LLMWIKI) · [github.com/nvk/llm-wiki](https://github.com/nvk/llm-wiki)
 
-> **This fork.** This is `softalks/llm-wiki`, a fork of [nvk/llm-wiki](https://github.com/nvk/llm-wiki) (the original, credited above). The install and update examples below use this fork; replace `softalks/llm-wiki` with `nvk/llm-wiki` to install the original. In claude.ai, add the marketplace `https://github.com/softalks/llm-wiki` under Plugins, then open the plugin `wiki` and click **Add**.
-
 - BTC bc1p9l6n4m6kyql0wxm6nu46ekw9wue2c85hk8yuw5z5487g2uzr0xcsqn8k75
 - ETH 0x103564a1c1fc3774D34050e5397869387e4cbEF6
 - SOL 2hRuXsz9gS5PrmdU6kxrFCz95ecMtTRZcX3abiow3udY
@@ -68,7 +66,7 @@ lives only in the corresponding private adapter.
 
 **Claude Code** (native plugin):
 ```bash
-claude plugin marketplace add softalks/llm-wiki
+claude plugin marketplace add nvk/llm-wiki
 claude plugin install wiki@llm-wiki
 ```
 
@@ -76,7 +74,7 @@ claude plugin install wiki@llm-wiki
 
 Install from GitHub:
 ```bash
-codex plugin marketplace add softalks/llm-wiki
+codex plugin marketplace add nvk/llm-wiki
 codex plugin add wiki@llm-wiki
 # Start a new Codex thread, then use @wiki or type $ to select wiki-query
 ```
@@ -148,7 +146,7 @@ separately.
 Add to your `opencode.json` (project-level or `~/.config/opencode/.opencode.json` for global):
 ```json
 {
-  "instructions": ["https://raw.githubusercontent.com/softalks/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md"],
+  "instructions": ["https://raw.githubusercontent.com/nvk/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md"],
   "permission": {
     "external_directory": {
       "~/.config/llm-wiki/**": "allow",
@@ -160,14 +158,14 @@ Add to your `opencode.json` (project-level or `~/.config/opencode/.opencode.json
 
 OpenCode fetches the URL fresh on every session start — no manual updates needed. If you prefer a local copy instead:
 ```bash
-curl -sL https://raw.githubusercontent.com/softalks/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md > ~/.config/opencode/AGENTS.md
+curl -sL https://raw.githubusercontent.com/nvk/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md > ~/.config/opencode/AGENTS.md
 ```
 
 For a smaller read-only setup, use the best-effort query preset instead:
 
 ```json
 {
-  "instructions": ["https://raw.githubusercontent.com/softalks/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-query/SKILL.md"]
+  "instructions": ["https://raw.githubusercontent.com/nvk/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-query/SKILL.md"]
 }
 ```
 
@@ -383,7 +381,7 @@ gh auth setup-git
 
 **Claude Code** — if `claude plugin update` pulls the latest correctly:
 ```bash
-git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/softalks/llm-wiki.git
+git -C ~/.claude/plugins/marketplaces/llm-wiki remote set-url origin https://github.com/nvk/llm-wiki.git
 claude plugin update wiki@llm-wiki
 # Restart Claude Code to apply
 ```
@@ -391,7 +389,7 @@ claude plugin update wiki@llm-wiki
 If the update command doesn't pick up the new version (stale marketplace cache), sync manually from the repo:
 ```bash
 # Clone or pull the latest
-git clone https://github.com/softalks/llm-wiki.git  # or: git -C ~/llm-wiki pull
+git clone https://github.com/nvk/llm-wiki.git  # or: git -C ~/llm-wiki pull
 
 # Sync plugin files to Claude Code's plugin cache
 REPO=~/llm-wiki/claude-plugin
@@ -412,7 +410,7 @@ codex plugin add wiki@llm-wiki
 
 **OpenCode** — if using the GitHub URL in `instructions`, updates are automatic (fetched every session). If using a local copy:
 ```bash
-curl -sL https://raw.githubusercontent.com/softalks/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md > ~/.config/opencode/AGENTS.md
+curl -sL https://raw.githubusercontent.com/nvk/llm-wiki/master/plugins/llm-wiki-opencode/skills/wiki-manager/SKILL.md > ~/.config/opencode/AGENTS.md
 ```
 
 **DeepSeek Harness** — from an updated checkout:
@@ -422,7 +420,7 @@ curl -sL https://raw.githubusercontent.com/softalks/llm-wiki/master/plugins/llm-
 
 **AGENTS.md** — just pull the latest and replace:
 ```bash
-curl -sL https://raw.githubusercontent.com/softalks/llm-wiki/master/AGENTS.md > ~/your-project/AGENTS.md
+curl -sL https://raw.githubusercontent.com/nvk/llm-wiki/master/AGENTS.md > ~/your-project/AGENTS.md
 ```
 
 Check your installed version:
